@@ -1,62 +1,62 @@
-# SyncDoc – Collaborative Document Engine with AST Conflict Resolution
+# SyncDoc – A Collaborative Document Engine with AST-Based Conflict Resolution
 
 ## Project Overview
 
-SyncDoc is a real-time collaborative document editing system designed to handle synchronization conflicts when multiple users edit the same document simultaneously.
+SyncDoc is a real-time collaborative editing system built to manage synchronization conflicts when several users work on the same document at once.
 
-Traditional collaborative editors may experience destructive overwrites and data inconsistencies when multiple users make changes at the same time.
+In conventional collaborative editors, simultaneous edits can lead to destructive overwrites and inconsistent document states.
 
-SyncDoc aims to solve this problem using structured document representation, real-time synchronization, and intelligent conflict resolution.
+SyncDoc tackles this through a structured document model, live synchronization, and smart conflict resolution.
 
 ## Problem Statement
 
-Multi-user text editors frequently suffer from destructive overwrites and synchronization conflicts.
+Editors that support multiple users often run into destructive overwrites and sync conflicts.
 
-Plain-text merging is insufficient for complex structured documents containing paragraphs, headings, code blocks, and lists.
+Merging plain text alone falls short for structured documents made up of paragraphs, headings, code blocks, and lists.
 
-For example:
+Consider this scenario:
 
-- User A adds a new paragraph.
-- User B simultaneously inserts a code block.
-- Both changes must be synchronized without losing either user's work.
+- User A appends a new paragraph.
+- User B, at the same moment, inserts a code block.
+- Both contributions need to be synchronized with neither user's work being lost.
 
-SyncDoc aims to preserve document structure and ensure consistent updates across all connected users.
+SyncDoc is designed to keep the document's structure intact and ensure every connected user sees consistent updates.
 
 ## Project Objectives
 
-- Support real-time collaborative document editing.
-- Allow multiple users to edit the same document.
-- Represent document content using an Abstract Syntax Tree (AST).
-- Handle concurrent modifications.
-- Prevent destructive overwrites and data loss.
-- Maintain consistent document state across users.
+- Enable real-time collaborative editing.
+- Let multiple users work on a single shared document.
+- Model document content as an Abstract Syntax Tree (AST).
+- Manage concurrent modifications gracefully.
+- Avoid destructive overwrites and data loss.
+- Keep the document state consistent for all users.
 
 ## Core Technologies and Concepts
 
-- **Yjs:** CRDT-based framework for collaborative editing.
-- **WebSockets:** Real-time, bidirectional communication.
-- **AST:** Structured representation of document content.
-- **Conflict Resolution:** Handling simultaneous editing operations.
-- **Real-Time Synchronization:** Sharing document updates between users.
+- **Yjs:** A CRDT-based framework that powers collaborative editing.
+- **WebSockets:** Persistent, two-way channels for real-time communication.
+- **AST:** A structured, tree-based representation of document content.
+- **Conflict Resolution:** Reconciling edits that happen simultaneously.
+- **Real-Time Synchronization:** Propagating document changes across users instantly.
 
 ## Proposed Workflow
 
-1. Multiple users connect to a shared document.
-2. Users make changes simultaneously.
-3. Changes are represented as document updates.
-4. Updates are synchronized between connected clients.
-5. Concurrent changes are reconciled.
-6. All users receive the updated document state.
+1. Multiple users join a shared document.
+2. Users edit the document at the same time.
+3. Each change is captured as a document update.
+4. Updates are broadcast and synchronized across connected clients.
+5. Concurrent changes are merged and reconciled.
+6. Every user receives the final, consistent document state.
 
 ## Expected Outcome
 
-A collaborative document engine that allows multiple users to edit structured documents simultaneously while minimizing conflicts, preserving document structure, and preventing accidental data loss.
+A collaborative document engine where multiple users can edit structured documents together, with minimal conflicts, preserved document structure, and protection against accidental data loss.
 
 ## Project Status
 
-Initial development and architecture exploration phase.
+Currently in the early development and architecture exploration stage.
 
-More features and implementation details will be documented as the project progresses.
+Further features and implementation details will be documented as the project evolves.
 
 ---
 
