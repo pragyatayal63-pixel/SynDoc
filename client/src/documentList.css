@@ -1,0 +1,25 @@
+.search {
+  width: 100%;
+  padding: 10px 12px;
+  font: inherit;
+}
+
+.doc-list {
+  list-style: none;
+  padding: 0;
+}
+
+.doc-item {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 14px 16px;
+  margin-bottom: 10px;
+  background: var(--surface);
+  border-left: 4px solid var(--accent);
+}
+
+.doc-title {
+  font-weight: 600;
+}
