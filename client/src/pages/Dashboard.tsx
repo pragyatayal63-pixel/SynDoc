@@ -6,6 +6,7 @@ import { DocumentList } from '../components/dashboard/DocumentList';
 import { RecentDocuments } from '../components/dashboard/RecentDocuments';
 import { AppLayout } from '../components/layout/AppLayout';
 import { CURRENT_USER } from '../data/demoDocuments';
+import { useAuthStore } from '../store/authStore';
 import { useDocumentStore } from '../store/documentStore';
 import type { WorkspaceSection } from '../types/document';
 
@@ -37,6 +38,7 @@ const SECTION_HEADINGS: Record<
 
 export function Dashboard() {
   const navigate = useNavigate();
+  const user = useAuthStore((s) => s.user) ?? CURRENT_USER;
   const documents = useDocumentStore((s) => s.documents);
   const activeSection = useDocumentStore((s) => s.activeSection);
   const searchQuery = useDocumentStore((s) => s.searchQuery);
@@ -116,7 +118,7 @@ export function Dashboard() {
               Yjs CRDT Collaborative Workspace
             </div>
             <h1 className="mt-2.5 text-2xl font-bold tracking-tight text-slate-900">
-              Welcome back, {CURRENT_USER.name.split(' ')[0]}
+              Welcome back, {user.name.split(' ')[0]}
             </h1>
             <p className="mt-1 text-sm text-slate-500">
               {heading.subtitle}
