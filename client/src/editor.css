@@ -1,0 +1,18 @@
+.back {
+  margin-bottom: 16px;
+  padding: 6px 12px;
+  font: inherit;
+  cursor: pointer;
+}
+
+.block {
+  padding: 6px 10px;
+  margin: 8px 0;
+  border-left: 3px solid transparent;
+  outline: none;
+}
+
+.block:focus {
+  border-left-color: var(--accent);
+  background: var(--surface);
+}
