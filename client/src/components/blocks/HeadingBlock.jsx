@@ -5,7 +5,7 @@ export default function HeadingBlock({ block, onChange }) {
       className="block heading"
       contentEditable
       suppressContentEditableWarning
-      onBlur={(e) => onChange(block.id, e.currentTarget.textContent)}
+      onBlur={(e) => onChange(block.id, { text: e.currentTarget.textContent })}
     >
       {block.text}
     </Tag>

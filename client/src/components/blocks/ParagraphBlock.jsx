@@ -4,7 +4,7 @@ export default function ParagraphBlock({ block, onChange }) {
       className="block paragraph"
       contentEditable
       suppressContentEditableWarning
-      onBlur={(e) => onChange(block.id, e.currentTarget.textContent)}
+      onBlur={(e) => onChange(block.id, { text: e.currentTarget.textContent })}
     >
       {block.text}
     </p>
