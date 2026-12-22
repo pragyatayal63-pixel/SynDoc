@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import * as Y from "yjs";
 import { WebsocketProvider } from "y-websocket";
 import { applyTextDiff } from "../sync/textDiff";
+import { localUser } from "../sync/identity";
 
 const WS_URL = import.meta.env.VITE_WS_URL || "ws://localhost:1234";
 
@@ -17,18 +18,41 @@ function toYMap(block) {
 export function useSyncedBlocks(docId, initialBlocks) {
   const [blocks, setBlocks] = useState(initialBlocks);
   const [status, setStatus] = useState("connecting");
+  const [users, setUsers] = useState([]);
   const ydocRef = useRef(null);
+  const providerRef = useRef(null);
 
   useEffect(() => {
     const ydoc = new Y.Doc();
     const yblocks = ydoc.getArray("blocks");
     const meta = ydoc.getMap("meta");
     const provider = new WebsocketProvider(WS_URL, `syncdoc-${docId}`, ydoc);
+    const awareness = provider.awareness;
     ydocRef.current = ydoc;
+    providerRef.current = provider;
 
     const refresh = () =>
       setBlocks(yblocks.toArray().map((block) => block.toJSON()));
     yblocks.observeDeep(refresh);
+
+    // Presence: who is here, and which block each person is editing
+    awareness.setLocalStateField("user", localUser);
+    awareness.setLocalStateField("editing", null);
+    const refreshUsers = () => {
+      const list = [];
+      awareness.getStates().forEach((state, clientId) => {
+        if (!state.user) return;
+        list.push({
+          clientId,
+          ...state.user,
+          editing: state.editing ?? null,
+          isMe: clientId === awareness.clientID,
+        });
+      });
+      setUsers(list);
+    };
+    awareness.on("change", refreshUsers);
+    refreshUsers();
 
     // Fill an empty shared document with the blocks loaded from the API (or sample data)
     function seedIfEmpty() {
@@ -46,9 +70,11 @@ export function useSyncedBlocks(docId, initialBlocks) {
     return () => {
       clearTimeout(timer);
       yblocks.unobserveDeep(refresh);
+      awareness.off("change", refreshUsers);
       provider.destroy();
       ydoc.destroy();
       ydocRef.current = null;
+      providerRef.current = null;
     };
   }, [docId]);
 
@@ -71,5 +97,10 @@ export function useSyncedBlocks(docId, initialBlocks) {
     });
   }, []);
 
-  return { blocks, status, updateBlock };
+  // Tell other users which block this user is editing (null = none)
+  const setEditingBlock = useCallback((blockId) => {
+    providerRef.current?.awareness.setLocalStateField("editing", blockId);
+  }, []);
+
+  return { blocks, status, users, updateBlock, setEditingBlock };
 }
