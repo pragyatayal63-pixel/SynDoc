@@ -18,8 +18,14 @@
   border-radius: 4px;
 }
 
-.block-wrap.remote-editing {
-  outline: 2px solid var(--editor-color);
+.block-wrap.locked {
+  outline: 2px dashed var(--editor-color);
+  background: light-dark(#eceff4, #0f151d);
+}
+
+.block-wrap.locked .block {
+  cursor: not-allowed;
+  opacity: 0.75;
 }
 
 .badges {

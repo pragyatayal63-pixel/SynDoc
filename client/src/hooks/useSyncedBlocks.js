@@ -38,6 +38,7 @@ export function useSyncedBlocks(docId, initialBlocks) {
     // Presence: who is here, and which block each person is editing
     awareness.setLocalStateField("user", localUser);
     awareness.setLocalStateField("editing", null);
+    awareness.setLocalStateField("editingAt", null);
     const refreshUsers = () => {
       const list = [];
       awareness.getStates().forEach((state, clientId) => {
@@ -46,6 +47,7 @@ export function useSyncedBlocks(docId, initialBlocks) {
           clientId,
           ...state.user,
           editing: state.editing ?? null,
+          editingAt: state.editingAt ?? null,
           isMe: clientId === awareness.clientID,
         });
       });
@@ -97,9 +99,15 @@ export function useSyncedBlocks(docId, initialBlocks) {
     });
   }, []);
 
-  // Tell other users which block this user is editing (null = none)
+  // Tell other users which block this user is editing (null = none) and since when
   const setEditingBlock = useCallback((blockId) => {
-    providerRef.current?.awareness.setLocalStateField("editing", blockId);
+    const awareness = providerRef.current?.awareness;
+    if (!awareness) return;
+    awareness.setLocalState({
+      ...awareness.getLocalState(),
+      editing: blockId,
+      editingAt: blockId ? Date.now() : null,
+    });
   }, []);
 
   return { blocks, status, users, updateBlock, setEditingBlock };

@@ -1,4 +1,4 @@
-export default function ListBlock({ block, onChange }) {
+export default function ListBlock({ block, locked, onChange }) {
   const Tag = block.ordered ? "ol" : "ul";
 
   function updateItem(index, text) {
@@ -11,7 +11,7 @@ export default function ListBlock({ block, onChange }) {
       {block.items.map((item, index) => (
         <li
           key={index}
-          contentEditable
+          contentEditable={!locked}
           suppressContentEditableWarning
           onBlur={(e) => updateItem(index, e.currentTarget.textContent)}
         >

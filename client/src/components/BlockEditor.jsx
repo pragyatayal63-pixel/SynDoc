@@ -1,8 +1,22 @@
-import Block from "./Block";
+import LockableBlock from "./LockableBlock";
 import PresenceBar from "./PresenceBar";
 import { useSyncedBlocks } from "../hooks/useSyncedBlocks";
 import "../sync.css";
 import "../presence.css";
+
+// The user who started editing a block first holds its lock.
+// If two users start at the same moment, the lower client id wins.
+function getLockOwner(blockId, users) {
+  const editors = users.filter((user) => user.editing === blockId);
+  if (editors.length === 0) return null;
+  return editors.reduce((first, next) => {
+    const a = first.editingAt ?? 0;
+    const b = next.editingAt ?? 0;
+    if (b < a) return next;
+    if (b === a && next.clientId < first.clientId) return next;
+    return first;
+  });
+}
 
 export default function BlockEditor({ docId, initialBlocks }) {
   const { blocks, status, users, updateBlock, setEditingBlock } =
@@ -16,35 +30,15 @@ export default function BlockEditor({ docId, initialBlocks }) {
           : "Local only: sync server not connected"}
       </p>
       <PresenceBar users={users} />
-      {blocks.map((block) => {
-        const editors = users.filter(
-          (user) => !user.isMe && user.editing === block.id
-        );
-        return (
-          <div
-            key={block.id}
-            className={editors.length ? "block-wrap remote-editing" : "block-wrap"}
-            style={editors.length ? { "--editor-color": editors[0].color } : undefined}
-            onFocus={() => setEditingBlock(block.id)}
-            onBlur={() => setEditingBlock(null)}
-          >
-            {editors.length > 0 && (
-              <div className="badges">
-                {editors.map((user) => (
-                  <span
-                    key={user.clientId}
-                    className="badge"
-                    style={{ background: user.color }}
-                  >
-                    {user.name} is editing
-                  </span>
-                ))}
-              </div>
-            )}
-            <Block block={block} onChange={updateBlock} />
-          </div>
-        );
-      })}
+      {blocks.map((block) => (
+        <LockableBlock
+          key={block.id}
+          block={block}
+          owner={getLockOwner(block.id, users)}
+          onChange={updateBlock}
+          onEditing={setEditingBlock}
+        />
+      ))}
     </>
   );
 }

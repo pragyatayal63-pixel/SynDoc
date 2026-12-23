@@ -3,16 +3,17 @@ import HeadingBlock from "./blocks/HeadingBlock";
 import CodeBlock from "./blocks/CodeBlock";
 import ListBlock from "./blocks/ListBlock";
 
-export default function Block({ block, onChange }) {
+export default function Block({ block, locked = false, onChange }) {
+  const props = { block, locked, onChange };
   switch (block.type) {
     case "heading":
-      return <HeadingBlock block={block} onChange={onChange} />;
+      return <HeadingBlock {...props} />;
     case "paragraph":
-      return <ParagraphBlock block={block} onChange={onChange} />;
+      return <ParagraphBlock {...props} />;
     case "code":
-      return <CodeBlock block={block} onChange={onChange} />;
+      return <CodeBlock {...props} />;
     case "list":
-      return <ListBlock block={block} onChange={onChange} />;
+      return <ListBlock {...props} />;
     default:
       return null;
   }
