@@ -1,0 +1,6 @@
+.notice {
+  padding: 10px 14px;
+  margin: 12px 0;
+  background: var(--surface);
+  border-left: 4px solid var(--accent);
+}

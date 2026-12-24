@@ -1,0 +1,36 @@
+.back {
+  margin-bottom: 16px;
+  padding: 6px 12px;
+  font: inherit;
+  cursor: pointer;
+}
+
+.block {
+  padding: 6px 10px;
+  margin: 8px 0;
+  border-left: 3px solid transparent;
+  outline: none;
+}
+
+.block:focus,
+.block:focus-within {
+  border-left-color: var(--accent);
+  background: var(--surface);
+}
+
+.code {
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 0.92rem;
+  white-space: pre-wrap;
+  background: light-dark(#eef1f6, #0d131b);
+  border-radius: 4px;
+}
+
+.list {
+  padding-left: 32px;
+}
+
+.list li {
+  padding: 2px 4px;
+  outline: none;
+}
